@@ -6,7 +6,7 @@
 
 An independent fan tactics game, named for the lunar south pole crater, inspired by [Julian Gollop](https://en.wikipedia.org/wiki/Julian_Gollop)’s *Rebelstar* (Firebird, 1986). Built in the open with [Grok Build](https://grok.com/) and Grok Bot.
 
-This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, and a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge. It is not a store page, and it is not a finished game.
+This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge, and (since 7 December 2026) a first-person duel test in that base: a laser rifle against one AI Defender. It is not a store page, and it is not a finished game.
 
 ## Fan-project disclaimer
 
@@ -49,12 +49,48 @@ What is in this v1, as laid out and shot on 7 December 2026:
 - The base is about **112 × 69 m** inside the outer wall (one square on the source map = 1.5 m). Walls are 3.5 m high; corridors are 3 m wide.
 - Rooms, corridors, airlocks and a 20 m landing pad (yellow rim) under the existing lander, which stands in as the raiders’ drop ship. A walkway runs from the pad to the main airlock.
 - **PlayerStart** is on the pad, between the lander and the airlock, facing the base. The map is set to a first-person game mode.
-- Invisible guard walls ring the plinth, the pad and the walkway, because the ridge terrain mesh has no simple collision. You can walk the base, the pad and the walkway in principle; you cannot step out onto the bare crater. **Play-testing has not been done yet.**
+- Invisible guard walls ring the plinth, the pad and the walkway, because the ridge terrain mesh has no simple collision. You can walk the base, the pad and the walkway; you cannot step out onto the bare crater. When v1 was shot, no play-testing had been done (see the later notes below).
 - Some rooms follow the fan map closely (the outline, the main airlocks, mess hall, rover bay, ISAAC block, hydroponics, dormitory, and the defence-laser domes). Some uses are guesses, because the source map has no labels. A few features are not modelled yet (for example a Droid Mend module, and working security-door or laser logic).
 
-### In progress
+### Later on 7 December 2026: Rover Bay, Stage One Makeover, and a duel test
 
-A public build diary, showing the early versions as well as the later ones, is being drafted. Nothing is posted until it is approved. Play-testing of the greybox is still to be done.
+All of this is in the same `MoonbaseRidge` map, built by Grok Bot driving the Unreal Engine 5.8 editor through Python. Pictures are in the timeline below (steps 16–25).
+
+**Rover Bay mood lighting (four passes, v1 to v4).** The garage bay got smoke haze, steam from floor vents and a lit vehicle. After Scott's first walk in Play-in-Editor, the brief changed to dark and mysterious with one red buggy. In the final v4 pass, all the red light in the bay comes from that one buggy: a roof beacon set to rotate, two headlights and a pulsing glow underneath (the rotation and pulse only run in Play, and still need Scott's hands-on check). The amber beacons and wall strobes from v1 are switched off. Honest notes:
+
+- The haze and steam are mesh-based fakes (see-through layers and scrolling planes). They are not real volumetric fog, and there is no Niagara particle system yet.
+- Early passes left invisible collision on some effect meshes, which blocked the doors in Play-in-Editor. That was fixed in v3. After the v4 exposure change, a scripted Play-in-Editor walk from the PlayerStart through the garage door, across the bay, into the corridor and back still completed.
+- v4 also matched the bay's brightness to what the real in-game camera sees. Earlier pictures came from scene-capture renders, which showed the scene darker than the game does.
+
+**Stage One Makeover.** A first pass at a proper look across the base (the Rover Bay and ISAAC core rooms were left as they were):
+
+- Gunmetal panelled walls, darker ceilings and floors, and yellow-and-black hazard stripes on door frames and the landing-pad ring.
+- Retuned room and corridor lights: pools of light with dark gaps in the corridors, amber in the airlocks, red and amber emergency lamps on corridor ceilings, and two flickering faulty lights.
+- A fix for light leaking through walls. Most room and corridor lights had shadows switched off, so they lit straight through walls. They now cast shadows.
+- Detail: wall ribs, pipes, cable runs, floor grates, crates, lockers, and room signs with sector numbers.
+- Red (defender) and blue (raider) laser bolts as simple Blueprints, with looping demo shots in two corridors.
+
+Checked with real Play-in-Editor screenshots before and after, and a scripted walk (16 of 16 waypoints). One known side effect: the Rover Bay and ISAAC room now read darker than before, because less light bounces in from the darker walls.
+
+**Duel test: a gun and one smart Defender.** A first playable fight in the base:
+
+- A first-person blue laser rifle with a crosshair and muzzle flash. Hold to fire 5 shots a second. Bolts hit walls with a flash and sparks.
+- Hold Ctrl to sneak: slower, and your footsteps go silent.
+- One AI Defender that patrols room to room on a navmesh. It hears your shots (up to 35 m) and your running (up to 9 m), and sees in a 70° cone. It hunts you at range and fires 3-round red bursts whose aim tightens the longer it watches you. When badly hurt, it runs to cover once.
+- Health, death and respawn for both sides, with a HUD line for HP, Defenders down and deaths. A new Defender appears 10 seconds after one goes down, far from the player.
+
+What was checked: the shots, hits, hearing, sight, cover, deaths and respawns all showed up in the editor log in real Play-in-Editor runs. Honest limits:
+
+- The test shots were fired by script; a real mouse click and Ctrl press still need Scott's hands.
+- The on-screen HUD text does not show up in the screenshots, so it was checked from logs only.
+- The fight logic currently runs as an editor-side Python script. It will not exist in a packaged game until it is ported into proper game code.
+
+### Direction and in progress
+
+- **Direction (decided 7 December 2026):** the Moonbase Alpha game will run in Unreal Engine as a **first-person shooter with an AI squad and a tactical pause**. That is the plan; the squad and the tactical pause are not built yet. The duel test above is the first step.
+- **Battle design in progress:** a design for the full raid on the ridge base is being written. It is a design, not a built feature.
+- A public build diary, showing the early versions as well as the later ones, is being drafted. Nothing is posted until it is approved.
+- Longer hands-on play sessions are still to come.
 
 ## Built with Grok Build and Grok Bot
 
@@ -156,6 +192,66 @@ The main computer chamber: a glowing core on a plinth, with four terminals.
 
 ![Greybox interior of the ISAAC core room, glowing cylinder on a plinth](media/15-moonbase-interior.jpg)
 
+### 16. Rover Bay, from outside the garage (7 Dec 2026, v4)
+
+A real Play-in-Editor view from the apron outside the garage door. The red light comes only from the one buggy. The haze is a mesh-based fake, not real volumetric fog.
+
+![Dark rover bay seen from outside the garage door, one buggy lit red from beneath](media/16-rover-bay-outside-garage.jpg)
+
+### 17. The red buggy (7 Dec 2026, v4)
+
+Inside the bay, beside the buggy with the red roof beacon, red headlights and red under-glow.
+
+![Inside the dark rover bay, red glow under and around one buggy](media/17-rover-bay-red-buggy.jpg)
+
+### 18. Stage One Makeover, before and after (7 Dec 2026)
+
+Left: the base before the makeover. Right: after. From top to bottom: outside, Rover Bay, the long corridor, ISAAC core, mess hall, lobby, hydroponics. Real Play-in-Editor camera shots.
+
+![Before-and-after sheet of seven views of the moon base, plain grey on the left, darker gunmetal and coloured lighting on the right](media/18-makeover-s1-before-after.jpg)
+
+### 19. The long corridor after the makeover
+
+Gunmetal walls, hazard-striped door frames, pools of cool light, a red emergency lamp, and a red demo laser bolt in flight.
+
+![Dark gunmetal corridor with red emergency light and a red laser bolt in flight](media/19-makeover-s1-corridor.jpg)
+
+### 20. Outside, after the makeover
+
+Hazard stripes on the landing-pad ring and the garage frame, with a sector sign over the door.
+
+![Exterior of the base with hazard-striped pad ring and garage door frame](media/20-makeover-s1-outside.jpg)
+
+### 21. Hydroponics, after the makeover
+
+Before, this room was almost white. Now it has pools of light and darker floors.
+
+![Hydroponics room with green planting beds under pools of light](media/21-makeover-s1-hydroponics.jpg)
+
+### 22. Duel test: the rifle (7 Dec 2026)
+
+The first-person blue laser rifle, firing down the long corridor.
+
+![First-person view of a blue laser rifle firing a bolt down a corridor](media/22-duel-fp-firing.jpg)
+
+### 23. The Defender fires back
+
+The red-lit AI Defender has spotted the player and is firing red bolts up the corridor.
+
+![First-person view down a red-lit corridor as the Defender fires red bolts at the player](media/23-duel-defender-firing.jpg)
+
+### 24. A hit on the Defender
+
+A blue bolt lands on the Defender (25 damage of its 100).
+
+![Blue flash where the player's bolt hits the Defender down the corridor](media/24-duel-hit-on-defender.jpg)
+
+### 25. Defender down
+
+The red burst when the Defender is killed. Another one appears 10 seconds later, far from the player.
+
+![Red burst in the corridor as the Defender goes down](media/25-duel-defender-down.jpg)
+
 ## Credits and licences
 
 - **NASA / LRO / LOLA.** Wide Tycho terrain from the Lunar Reconnaissance Orbiter Lunar Orbiter Laser Altimeter global elevation model (`Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014`), USGS Astrogeology and the NASA GSFC LOLA team. Public domain, United States government work.
@@ -167,7 +263,8 @@ The main computer chamber: a glowing core on a plinth, with four terminals.
 - **CPC-Power fan map (layout reference only).** The greybox plan was traced by hand from the “Rebel Star Raiders” map published on CPC-Power, credited there to cotrina@lia01.unizar.es. https://www.cpc-power.com/index.php?num=1773&onglet=plan&page=detail — used as a layout reference, not as original 1986 assets.
 - **raylib.** Used under its zlib licence for the C++ beta and the first Tycho test.
 - **Unreal Engine 5.8.** Used for the later test scenes and the greybox, under Epic’s standard engine terms.
-- **Grok Build and Grok Bot.** The C++ beta was written with a Grok Build cloud agent. The Unreal scenes, including the greybox, were built by Grok Bot driving the editor through Python.
+- **Grok Build and Grok Bot.** The C++ beta was written with a Grok Build cloud agent. The Unreal scenes, including the greybox, the Rover Bay lighting, the Stage One Makeover and the duel test, were built by Grok Bot driving the editor through Python.
+- **Unreal first-person template.** The duel test builds on Unreal Engine's first-person template character. The rifle, bolts, Defender and its AI are new.
 
 *Rebelstar* remains the property of its owners. This project claims only the new code, art and scenes described above.
 
@@ -175,7 +272,10 @@ The original text of this README is licensed under [CC BY 4.0](https://creativec
 
 ## What’s next
 
-- Play-test the MoonbaseRidge greybox in first person. Walking the base, pad and walkway should work; stepping onto the bare crater would not, until the terrain has real collision.
+- Play the duel test by hand (real mouse and keyboard), then move its fight logic from the editor-side script into proper game code.
+- Work toward the planned shooter: an AI squad on the raiders' side and a tactical pause, following the battle design now in progress.
+- Upgrade the fake haze and steam to real particle effects, and keep improving the base's look beyond the Stage One Makeover.
+- Stepping onto the bare crater still won't work until the terrain has real collision.
 - Keep the early versions in the public record, and publish a build diary in small steps (nothing is posted until it is approved).
 - Keep the tactics game honest and playable, and keep the Unreal ground as real as the public NASA data will allow.
 
@@ -185,6 +285,6 @@ If you want to follow along, the build account on X is [@SkyAndSilicon](https://
 
 Built by a one-person studio in Dundee: [Netwrx Solutions](https://github.com/cyberbob4269).
 
-Showcase last updated 7 December 2026 (Europe/London).
+Showcase last updated 8 December 2026 (Europe/London).
 
 <!-- Optional: if you want your personal name on this page, add a line under the studio credit. Leave it off until you have decided. -->
