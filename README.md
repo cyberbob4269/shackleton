@@ -6,7 +6,7 @@
 
 An independent fan tactics game, named for the lunar south pole crater, inspired by [Julian Gollop](https://en.wikipedia.org/wiki/Julian_Gollop)’s *Rebelstar* (Firebird, 1986). Built in the open with [Grok Build](https://grok.com/) and Grok Bot.
 
-This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge, and (since 7 December 2026) a first-person duel test in that base: a laser rifle against one AI Defender. It is not a store page, and it is not a finished game.
+This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge, and (since 7 December 2026) a first-person duel test in that base: a laser rifle against one AI Defender, and (since 8 December 2026) two ISAAC computer cores you can blow up. It is not a store page, and it is not a finished game.
 
 ## Fan-project disclaimer
 
@@ -81,9 +81,30 @@ Checked with real Play-in-Editor screenshots before and after, and a scripted wa
 
 What was checked: the shots, hits, hearing, sight, cover, deaths and respawns all showed up in the editor log in real Play-in-Editor runs. Honest limits:
 
-- The test shots were fired by script; a real mouse click and Ctrl press still need Scott's hands.
+- The test shots were fired by script. Scott then played the duel by hand on 8 December 2026 (see below).
 - The on-screen HUD text does not show up in the screenshots, so it was checked from logs only.
 - The fight logic currently runs as an editor-side Python script. It will not exist in a packaged game until it is ported into proper game code.
+
+### 8 December 2026: hands-on play, and destructible ISAAC cores
+
+**First hands-on play.** Scott played the duel himself in Play-in-Editor. His HUD read **HP 100 · Defenders down 4 · Deaths 0**, and his verdict was: *"The game is amazing I cant stop playing it."* He then asked how to destroy the ISAAC core, which led straight to the next feature.
+
+**Destructible ISAAC cores (built 8 December, about 16:52–17:30 UK time).** Both ISAAC cores can now be destroyed with the blue rifle. Pictures are steps 26–31 in the timeline.
+
+- Each core takes 6 hits from the player's bolts (130 HP, 25 per hit). The Defender's red bolts don't hurt it.
+- It gets angrier as it weakens: at two-thirds health the glow pulses deeper red; at one-third it flickers hard and throws sparks.
+- On destruction: a white flash with a shadow-casting flash light, sparks, and the core replaced by a scorched, glowing stump. 34 pieces of debris (casing shards, circuit boards, cables, canisters, embers) are thrown out and stay where they land, with scorch marks, smoke and a smouldering glow left behind.
+- The Defender hears a core being hit from up to 65 m away, rushes to guard it, and shoots the player if it sees them.
+- A HUD shows both cores' health. When both are gone, a **MISSION COMPLETE** banner appears.
+- Every new Play session resets both cores.
+
+What was checked: in real Play-in-Editor runs, six scripted bolts took each core through every stage to destruction, the Defender came to guard and fired, the banner appeared, and a fresh session after a full wipe brought both cores back. Honest limits:
+
+- The test bolts were fired by script through the same fire function the mouse button uses, not by real clicks.
+- The debris follows scripted arcs with bounces, not real physics, and there is no sound yet.
+- Like the duel, the core system is an editor-side Python script, so it won't exist in a packaged game until it is ported into proper game code.
+
+**A crash, and nothing lost.** A graphics (D3D12) crash on 7 December made the editor reopen an old sample map. The project now opens straight onto `MoonbaseRidge`, and the duel and cores are set to install themselves each time the editor starts.
 
 ### Direction and in progress
 
@@ -252,6 +273,42 @@ The red burst when the Defender is killed. Another one appears 10 seconds later,
 
 ![Red burst in the corridor as the Defender goes down](media/25-duel-defender-down.jpg)
 
+### 26. Scott's own play-test (8 Dec 2026)
+
+Scott's screenshot from his first hands-on session: rifle aimed at the ISAAC core, HUD reading HP 100, Defenders down 4, Deaths 0.
+
+![Unreal editor in Play: a dark room with the blue rifle aimed at a red glowing ISAAC core; the HUD reads HP 100, Defenders down 4, Deaths 0](media/26-playtest-hud-at-core.jpg)
+
+### 27. ISAAC core damage stages
+
+Intact, first hit, stage 1 (angrier, 62%) and stage 2 (critical, 23%).
+
+![Four-panel sheet of the ISAAC-1 core: intact, a blue impact flash, a deeper red glow, and a bright flickering red core with sparks](media/27-cores-damage-stages.jpg)
+
+### 28. The core goes up
+
+Flash, debris flying out, debris falling, and the settled wreck.
+
+![Four-panel sheet of the core being destroyed: a white flash ball, debris and sparks flying, debris falling, and a scorched glowing stump with debris around it](media/28-cores-destruction.jpg)
+
+### 29. What's left
+
+The ISAAC-1 room after destruction: a scorched stump, scorch marks and debris across the floor. The HUD tracks both cores.
+
+![Dark room with a glowing scorched stump on the plinth and debris scattered across the floor; HUD reads ISAAC-1 CORE DESTROYED, ISAAC-2 CORE 100%](media/29-cores-debris-field.jpg)
+
+### 30. The Defender guards the core
+
+Hearing the core being hit, the Defender has rushed over to guard it and is firing at the player.
+
+![The red-lit Defender beside the red ISAAC core, firing a red bolt at the player, with the blue rifle in the lower right](media/30-cores-defender-guard.jpg)
+
+### 31. Mission complete
+
+Both ISAACs destroyed: the green banner over the second core's wreck.
+
+![Green banner reading MISSION COMPLETE - both ISAACs destroyed above a glowing wrecked core, HUD showing both cores destroyed](media/31-cores-mission-complete.jpg)
+
 ## Credits and licences
 
 - **NASA / LRO / LOLA.** Wide Tycho terrain from the Lunar Reconnaissance Orbiter Lunar Orbiter Laser Altimeter global elevation model (`Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014`), USGS Astrogeology and the NASA GSFC LOLA team. Public domain, United States government work.
@@ -263,8 +320,8 @@ The red burst when the Defender is killed. Another one appears 10 seconds later,
 - **CPC-Power fan map (layout reference only).** The greybox plan was traced by hand from the “Rebel Star Raiders” map published on CPC-Power, credited there to cotrina@lia01.unizar.es. https://www.cpc-power.com/index.php?num=1773&onglet=plan&page=detail — used as a layout reference, not as original 1986 assets.
 - **raylib.** Used under its zlib licence for the C++ beta and the first Tycho test.
 - **Unreal Engine 5.8.** Used for the later test scenes and the greybox, under Epic’s standard engine terms.
-- **Grok Build and Grok Bot.** The C++ beta was written with a Grok Build cloud agent. The Unreal scenes, including the greybox, the Rover Bay lighting, the Stage One Makeover and the duel test, were built by Grok Bot driving the editor through Python.
-- **Unreal first-person template.** The duel test builds on Unreal Engine's first-person template character. The rifle, bolts, Defender and its AI are new.
+- **Grok Build and Grok Bot.** The C++ beta was written with a Grok Build cloud agent. The Unreal scenes, including the greybox, the Rover Bay lighting, the Stage One Makeover, the duel test and the destructible ISAAC cores, were built by Grok Bot driving the editor through Python.
+- **Unreal first-person template.** The duel test builds on Unreal Engine's first-person template character. The rifle, bolts, Defender and its AI, and the ISAAC core destruction are new.
 
 *Rebelstar* remains the property of its owners. This project claims only the new code, art and scenes described above.
 
@@ -272,7 +329,8 @@ The original text of this README is licensed under [CC BY 4.0](https://creativec
 
 ## What’s next
 
-- Play the duel test by hand (real mouse and keyboard), then move its fight logic from the editor-side script into proper game code.
+- Destroy the cores by hand in a full play session, then move the fight and core logic from the editor-side script into proper game code.
+- Give the fight some weight: sound, camera shake on destruction, and a proper particle fireball.
 - Work toward the planned shooter: an AI squad on the raiders' side and a tactical pause, following the battle design now in progress.
 - Upgrade the fake haze and steam to real particle effects, and keep improving the base's look beyond the Stage One Makeover.
 - Stepping onto the bare crater still won't work until the terrain has real collision.
@@ -285,6 +343,6 @@ If you want to follow along, the build account on X is [@SkyAndSilicon](https://
 
 Built by a one-person studio in Dundee: [Netwrx Solutions](https://github.com/cyberbob4269).
 
-Showcase last updated 8 December 2026 (Europe/London).
+Showcase last updated 9 December 2026 (Europe/London).
 
 <!-- Optional: if you want your personal name on this page, add a line under the studio credit. Leave it off until you have decided. -->
