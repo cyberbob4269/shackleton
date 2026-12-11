@@ -6,7 +6,7 @@
 
 An independent fan tactics game, named for the lunar south pole crater, inspired by [Julian Gollop](https://en.wikipedia.org/wiki/Julian_Gollop)’s *Rebelstar* (Firebird, 1986). Built in the open with [Grok Build](https://grok.com/) and Grok Bot.
 
-This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge, and (since 7 December 2026) a first-person duel test in that base: a laser rifle against one AI Defender, and (since 8 December 2026) two ISAAC computer cores you can blow up. It is not a store page, and it is not a finished game.
+This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge, and (since 7 December 2026) a first-person duel test in that base: a laser rifle against one AI Defender, and (since 8 December 2026) two ISAAC computer cores you can blow up. Since 10 December 2026 the Defender you fight is a proper 3D character model instead of a stand-in. It is not a store page, and it is not a finished game.
 
 ## Fan-project disclaimer
 
@@ -105,6 +105,20 @@ What was checked: in real Play-in-Editor runs, six scripted bolts took each core
 - Like the duel, the core system is an editor-side Python script, so it won't exist in a packaged game until it is ported into proper game code.
 
 **A crash, and nothing lost.** A graphics (D3D12) crash on 7 December made the editor reopen an old sample map. The project now opens straight onto `MoonbaseRidge`, and the duel and cores are set to install themselves each time the editor starts.
+
+### 10 December 2026: a real Defender model
+
+The Defender in the duel used to be a stand-in figure. It is now a proper 3D character, built from a concept image. Pictures are steps 32–33 in the timeline.
+
+- **Version 1:** Grok Bot generated the model in [Tripo](https://www.tripo3d.ai/) from the concept image, then rigged and exported it: dark gunmetal armour with a red visor and red stripes, about 25,000 triangles, 2K textures, 180 cm tall, with Unreal Mannequin bone names.
+- **Version 2:** a Cursor cloud agent cleaned it up. The rifle is now its own piece that sits in the right hand, the body is in the standard Mannequin pose (so Unreal's stock animations can be fitted later), and the armour detail and red glow are cleaner.
+- Grok Bot imported version 2 into Unreal into its own folder, after a full backup of the project, and swapped it in as the enemy in the duel test.
+
+Honest limits:
+
+- It has no animations yet, so it glides around stiffly with the rifle at its side, and its red bolts come from near its hand rather than the gun barrel.
+- It came into Unreal facing sideways and was turned 90° on the mesh to face forward.
+- A hands-on fight against the new model is still to come.
 
 ### Direction and in progress
 
@@ -309,6 +323,18 @@ Both ISAACs destroyed: the green banner over the second core's wreck.
 
 ![Green banner reading MISSION COMPLETE - both ISAACs destroyed above a glowing wrecked core, HUD showing both cores destroyed](media/31-cores-mission-complete.jpg)
 
+### 32. The Defender concept (10 Dec 2026)
+
+The concept image the new Defender model was built from: dark armour, red visor and red stripes.
+
+![Concept image of an armoured Defender with a red visor and red stripes, holding a rifle in a dark industrial corridor](media/32-defender-concept.jpg)
+
+### 33. The Defender model in Unreal
+
+Version 2 of the model in Unreal Engine 5.8, textured, with the glowing red visor and stripes and the rifle as a separate piece in its right hand. No animations yet.
+
+![The armoured Defender model standing on a tiled floor in Unreal, red visor and red light strips glowing, rifle held low in its right hand](media/33-defender-in-unreal.jpg)
+
 ## Credits and licences
 
 - **NASA / LRO / LOLA.** Wide Tycho terrain from the Lunar Reconnaissance Orbiter Lunar Orbiter Laser Altimeter global elevation model (`Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014`), USGS Astrogeology and the NASA GSFC LOLA team. Public domain, United States government work.
@@ -321,6 +347,7 @@ Both ISAACs destroyed: the green banner over the second core's wreck.
 - **raylib.** Used under its zlib licence for the C++ beta and the first Tycho test.
 - **Unreal Engine 5.8.** Used for the later test scenes and the greybox, under Epic’s standard engine terms.
 - **Grok Build and Grok Bot.** The C++ beta was written with a Grok Build cloud agent. The Unreal scenes, including the greybox, the Rover Bay lighting, the Stage One Makeover, the duel test and the destructible ISAAC cores, were built by Grok Bot driving the editor through Python.
+- **Tripo.** The Defender's 3D model (10 December 2026) was generated with [Tripo](https://www.tripo3d.ai/) from a concept image, then cleaned up by a Cursor cloud agent and imported into Unreal by Grok Bot.
 - **Unreal first-person template.** The duel test builds on Unreal Engine's first-person template character. The rifle, bolts, Defender and its AI, and the ISAAC core destruction are new.
 
 *Rebelstar* remains the property of its owners. This project claims only the new code, art and scenes described above.
@@ -329,6 +356,8 @@ The original text of this README is licensed under [CC BY 4.0](https://creativec
 
 ## What’s next
 
+- Fight the new Defender model by hand, and give it animations (walk, aim, fire) so its bolts come from the rifle barrel.
+- Build the rest of the cast to the same standard as the Defender: raider troopers, a squad leader and droids.
 - Destroy the cores by hand in a full play session, then move the fight and core logic from the editor-side script into proper game code.
 - Give the fight some weight: sound, camera shake on destruction, and a proper particle fireball.
 - Work toward the planned shooter: an AI squad on the raiders' side and a tactical pause, following the battle design now in progress.
@@ -343,6 +372,6 @@ If you want to follow along, the build account on X is [@SkyAndSilicon](https://
 
 Built by a one-person studio in Dundee: [Netwrx Solutions](https://github.com/cyberbob4269).
 
-Showcase last updated 9 December 2026 (Europe/London).
+Showcase last updated 11 December 2026 (Europe/London).
 
 <!-- Optional: if you want your personal name on this page, add a line under the studio credit. Leave it off until you have decided. -->
