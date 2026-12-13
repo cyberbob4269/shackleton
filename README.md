@@ -6,7 +6,7 @@
 
 An independent fan tactics game, named for the lunar south pole crater, inspired by [Julian Gollop](https://en.wikipedia.org/wiki/Julian_Gollop)’s *Rebelstar* (Firebird, 1986). Built in the open with [Grok Build](https://grok.com/) and Grok Bot.
 
-This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge, and (since 7 December 2026) a first-person duel test in that base: a laser rifle against one AI Defender, and (since 8 December 2026) two ISAAC computer cores you can blow up. Since 10 December 2026 the Defender you fight is a proper 3D character model instead of a stand-in. It is not a store page, and it is not a finished game.
+This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge, and (since 7 December 2026) a first-person duel test in that base: a laser rifle against one AI Defender, and (since 8 December 2026) two ISAAC computer cores you can blow up. Since 10 December 2026 the Defender you fight is a proper 3D character model instead of a stand-in. Since 11–13 December 2026 you start out on the lunar surface facing the base, with Earth low on the horizon, a crawler droid on the Defenders' side, and three vehicles you can drive. It is not a store page, and it is not a finished game.
 
 ## Fan-project disclaimer
 
@@ -119,6 +119,37 @@ Honest limits:
 - It has no animations yet, so it glides around stiffly with the rifle at its side, and its red bolts come from near its hand rather than the gun barrel.
 - It came into Unreal facing sideways and was turned 90° on the mesh to face forward.
 - A hands-on fight against the new model is still to come.
+
+### 11–13 December 2026: out on the surface, three vehicles, and a crawler droid
+
+Over three days a Cursor agent (Grok Build) drove the Unreal Engine 5.8 editor through Python, with Grok Bot coordinating and Scott play-testing and setting the brief. Everything below was checked in Play-in-Editor and is backed by screenshots. Pictures are steps 34–41 in the timeline.
+
+**The Defender and its crawler droid (11–12 December).**
+
+- A second, gunless Defender was made in [Tripo](https://www.tripo3d.ai/) from a new image and rigged to Unreal's Mannequin skeleton. The rifle is now a separate piece in its right hand.
+- A new **Defender Droid**, a tracked "crawler" maintenance robot, fights on the Defenders' side. It has a cutter tool for close range and a short pulse attack, finds its own way round the base (pathfinding), and moves at about 220 cm/s. When it is destroyed, its wreck stays behind, still solid, so it can block a corridor and soak up fire.
+- The Defender is smarter about it: while the crawler is alive it holds back at range (roughly 19–36 m) and only closes in when the crawler is ahead of it or dead.
+
+**Out on the surface (11–12 December).** The Defender, the crawler, a drivable buggy, a combined living quarters / medibay and the hydroponics bay were saved into the map. You now start out on the surface facing the base. A flat collision deck, textured to match the rock, sits under the base so you no longer fall through gaps in the ground. Walking into every airlock, a full buggy loop round the base, and getting out on solid ground were all tested.
+
+**Driving (12 December).** Walk up to a vehicle and press E to get in, and E again to get out beside it. While driving, a follow camera sits behind and above, with mouse-wheel zoom. Getting out was tested at the far corners of the map.
+
+**The look (12–13 December).** The sun was lowered to about 9.5° above the horizon, with one large Earth (continents and clouds) low on the opposite horizon. Earth was then moved about 20 km out, where it spans roughly 38° of sky, so it stays behind the horizon and does not shift as you move. The ground was toned down to a duller grey. Honest note: this is a crater rim with a low sun, in the spirit of Shackleton. It is not an accurate model of Shackleton itself.
+
+**Scott's own vehicles and base kit (12–13 December).**
+
+- Scott made a white six-wheel planetary rover in Tripo Studio. It was imported at about 3.2 m long, sits in the hangar, and can be driven.
+- Scott's armoured truck, also made in Tripo, was re-imported from a clean textured model with all six wheels on. It is drivable and parks by the lander.
+- Base kit pieces made in Tripo are in the map: an airlock kit, an ISAAC rack, a crawler wreck and hydroponics trays. The hydroponics bay is now laid out in straight rows with walkways.
+- Three vehicles are spread round the base: the cage hauler east of the apron, the rover by the main airlock and the lander, and the truck to the west. All three drive nose-first, and you can get out of each one and shoot straight away. Fixes for the rifle after getting out, and for getting out of the hauler, were checked with screenshots.
+- The map is saved, with backups taken first.
+
+Honest limits:
+
+- The truck's wheels do not yet visibly spin or steer in screenshots. The body drives correctly.
+- Neither the Defender nor the crawler has proper walk or attack animations yet.
+- The larger fight (several Defenders and droids against you) has not been built yet.
+- Scott has not yet said whether the crawler's latest movement feels right in his own play.
 
 ### Direction and in progress
 
@@ -335,6 +366,54 @@ Version 2 of the model in Unreal Engine 5.8, textured, with the glowing red viso
 
 ![The armoured Defender model standing on a tiled floor in Unreal, red visor and red light strips glowing, rifle held low in its right hand](media/33-defender-in-unreal.jpg)
 
+### 34. Starting out on the surface (12 Dec 2026)
+
+The new start point: out on the regolith, facing the base, with the lander and an astronaut by the main airlock.
+
+![First-person view from the lunar surface toward the moonbase, with the Apollo lander on the left, an astronaut by a lit airlock, and the blue rifle in the foreground](media/34-surface-start-facing-base.jpg)
+
+### 35. The crawler droid and the gunless Defender (12 Dec 2026)
+
+The Defender Droid (a tracked crawler with a cutter tool) beside the second, gunless Defender inside the base.
+
+![A red-lit armoured Defender standing beside a small tracked crawler robot with a glowing orange eye, in a tiled base corridor](media/35-crawler-droid-and-defender.jpg)
+
+### 36. The wreck stays behind
+
+A destroyed crawler stays solid and smoking in the doorway, blocking it, with the Defender behind.
+
+![A smoking crawler wreck sitting in a hazard-striped doorway, with the red-lit Defender standing just behind it](media/36-crawler-wreck-blocks-door.jpg)
+
+### 37. Earth on the horizon (12 Dec 2026)
+
+The low sun and one large Earth sitting on the horizon. This frame is from before Earth was moved further out.
+
+![A large Earth showing continents and clouds sitting on the dark lunar horizon, with base buildings on the right](media/37-earth-on-horizon.jpg)
+
+### 38. Scott's rover, driving (13 Dec 2026)
+
+Scott's white six-wheel planetary rover, made in Tripo Studio, seen from the follow camera as it drives nose-first past the lander.
+
+![Follow-camera view behind a six-wheel lunar rover with solar panels, driving on grey regolith past the Apollo lander toward low hills](media/38-scott-rover-driving.jpg)
+
+### 39. Scott's armoured truck (13 Dec 2026)
+
+Scott's six-wheel armoured truck, made in Tripo and re-imported from a clean textured model, parked on the surface with the lander and base behind.
+
+![A dark six-wheel armoured truck parked on the lunar surface, with the Apollo lander and moonbase buildings in the background](media/39-armoured-truck-by-lander.jpg)
+
+### 40. Out of the hauler and firing (13 Dec 2026)
+
+Straight out of the cage hauler and firing: the hauler's wheel on the left, a blue bolt hitting the ground ahead.
+
+![First-person view just after leaving a vehicle, its large wheel at the left edge, a blue laser bolt glowing where it hits the ground, lander and base in the distance](media/40-out-of-the-hauler-and-firing.jpg)
+
+### 41. Hydroponics, in rows (13 Dec 2026)
+
+The hydroponics bay rebuilt with Tripo-made trays in straight rows, with walkways and overhead grow lights.
+
+![Rows of hydroponics trays with green plants, copper pipes and overhead grow lights in a dark base room](media/41-hydroponics-rows.jpg)
+
 ## Credits and licences
 
 - **NASA / LRO / LOLA.** Wide Tycho terrain from the Lunar Reconnaissance Orbiter Lunar Orbiter Laser Altimeter global elevation model (`Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014`), USGS Astrogeology and the NASA GSFC LOLA team. Public domain, United States government work.
@@ -346,8 +425,8 @@ Version 2 of the model in Unreal Engine 5.8, textured, with the glowing red viso
 - **CPC-Power fan map (layout reference only).** The greybox plan was traced by hand from the “Rebel Star Raiders” map published on CPC-Power, credited there to cotrina@lia01.unizar.es. https://www.cpc-power.com/index.php?num=1773&onglet=plan&page=detail — used as a layout reference, not as original 1986 assets.
 - **raylib.** Used under its zlib licence for the C++ beta and the first Tycho test.
 - **Unreal Engine 5.8.** Used for the later test scenes and the greybox, under Epic’s standard engine terms.
-- **Grok Build and Grok Bot.** The C++ beta was written with a Grok Build cloud agent. The Unreal scenes, including the greybox, the Rover Bay lighting, the Stage One Makeover, the duel test and the destructible ISAAC cores, were built by Grok Bot driving the editor through Python.
-- **Tripo.** The Defender's 3D model (10 December 2026) was generated with [Tripo](https://www.tripo3d.ai/) from a concept image, then cleaned up by a Cursor cloud agent and imported into Unreal by Grok Bot.
+- **Grok Build and Grok Bot.** The C++ beta was written with a Grok Build cloud agent. The Unreal scenes, including the greybox, the Rover Bay lighting, the Stage One Makeover, the duel test and the destructible ISAAC cores, were built by Grok Bot driving the editor through Python. From 11 to 13 December 2026, a Cursor agent (Grok Build) did the surface, vehicle, crawler droid and base-kit work in the same way, with Grok Bot coordinating.
+- **Tripo.** The Defender's 3D model (10 December 2026) was generated with [Tripo](https://www.tripo3d.ai/) from a concept image, then cleaned up by a Cursor cloud agent and imported into Unreal by Grok Bot. The gunless Defender (11 December 2026) and the base kit pieces (airlock kit, ISAAC rack, crawler wreck, hydroponics trays) were also made in Tripo. Scott made the white planetary rover and the armoured truck himself in Tripo Studio.
 - **Unreal first-person template.** The duel test builds on Unreal Engine's first-person template character. The rifle, bolts, Defender and its AI, and the ISAAC core destruction are new.
 
 *Rebelstar* remains the property of its owners. This project claims only the new code, art and scenes described above.
@@ -356,13 +435,13 @@ The original text of this README is licensed under [CC BY 4.0](https://creativec
 
 ## What’s next
 
-- Fight the new Defender model by hand, and give it animations (walk, aim, fire) so its bolts come from the rifle barrel.
-- Build the rest of the cast to the same standard as the Defender: raider troopers, a squad leader and droids.
-- Destroy the cores by hand in a full play session, then move the fight and core logic from the editor-side script into proper game code.
-- Give the fight some weight: sound, camera shake on destruction, and a proper particle fireball.
+- The bigger fight: several Defenders and enemy droids against you and a companion crawler, built and play-tested by hand.
+- Animations for the Defender and the crawler (walk, aim, fire, cut), so their shots come from the right place.
+- Make the truck's wheels visibly spin and steer, and finish the Eagle on its landing pad (its textures are still in progress).
+- Go down into the crater: a lift and shaft to a dark crater floor, and outposts beyond the base. These are being worked on and are not finished.
+- Destroy the cores by hand in a full play session, then move the fight, vehicle and core logic from editor-side scripts into proper game code.
+- Give the fight some weight: sound, camera shake on destruction, and a proper particle fireball. Upgrade the fake haze and steam to real particle effects.
 - Work toward the planned shooter: an AI squad on the raiders' side and a tactical pause, following the battle design now in progress.
-- Upgrade the fake haze and steam to real particle effects, and keep improving the base's look beyond the Stage One Makeover.
-- Stepping onto the bare crater still won't work until the terrain has real collision.
 - Keep the early versions in the public record, and publish a build diary in small steps (nothing is posted until it is approved).
 - Keep the tactics game honest and playable, and keep the Unreal ground as real as the public NASA data will allow.
 
@@ -372,6 +451,6 @@ If you want to follow along, the build account on X is [@SkyAndSilicon](https://
 
 Built by a one-person studio in Dundee: [Netwrx Solutions](https://github.com/cyberbob4269).
 
-Showcase last updated 11 December 2026 (Europe/London).
+Showcase last updated 13 December 2026 (Europe/London).
 
 <!-- Optional: if you want your personal name on this page, add a line under the studio credit. Leave it off until you have decided. -->
