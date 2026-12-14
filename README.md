@@ -6,7 +6,7 @@
 
 An independent fan tactics game, named for the lunar south pole crater, inspired by [Julian Gollop](https://en.wikipedia.org/wiki/Julian_Gollop)’s *Rebelstar* (Firebird, 1986). Built in the open with [Grok Build](https://grok.com/) and Grok Bot.
 
-This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge, and (since 7 December 2026) a first-person duel test in that base: a laser rifle against one AI Defender, and (since 8 December 2026) two ISAAC computer cores you can blow up. Since 10 December 2026 the Defender you fight is a proper 3D character model instead of a stand-in. Since 11–13 December 2026 you start out on the lunar surface facing the base, with Earth low on the horizon, a crawler droid on the Defenders' side, and three vehicles you can drive. It is not a store page, and it is not a finished game.
+This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge, and (since 7 December 2026) a first-person duel test in that base: a laser rifle against one AI Defender, and (since 8 December 2026) two ISAAC computer cores you can blow up. Since 10 December 2026 the Defender you fight is a proper 3D character model instead of a stand-in. Since 11–13 December 2026 you start out on the lunar surface facing the base, with Earth low on the horizon, a crawler droid on the Defenders' side, and three vehicles you can drive. Since the later part of 13 December a lift takes you about 4.6 km down the crater wall to a dark, lamp-lit floor. It is not a store page, and it is not a finished game.
 
 ## Fan-project disclaimer
 
@@ -150,6 +150,22 @@ Honest limits:
 - Neither the Defender nor the crawler has proper walk or attack animations yet.
 - The larger fight (several Defenders and droids against you) has not been built yet.
 - Scott has not yet said whether the crawler's latest movement feels right in his own play.
+
+### 13 December 2026 (later): a lift down into the crater, purple grow lights, and fixes
+
+Later on 13 December Grok Bot carried on in the Unreal Engine 5.8 editor, with Scott play-testing and setting the brief. Everything below was checked in Play-in-Editor test runs and screenshots, and the map was saved with a backup taken first each time. New pictures for this part are still to come.
+
+- **A lift down into the crater.** A silver lift cabin stands at the edge of the base deck. Walk up to it and press E (a "PRESS E TO RIDE THE LIFT" sign hangs above it). In testing, the cabin rode about 12 km of track, about 4.6 km down the crater wall, in 90 seconds, and set the player down safely on the floor. Stepping off the edge of the deck now kills you and sends you back to base.
+- **A dark crater floor.** Down on the floor there is no sunlight. It is lit only by pools of light from safety lamps, with black between them, and your torch throws a clear pool of its own.
+- **Purple grow lights in hydroponics.** The light bars built into the hydroponics racks now glow violet UV, the white ceiling lights are off, and the plants and floor sit in purple pools, with a light haze in that room only. The core status now shows once on the HUD instead of twice.
+- **Fixes after Scott's play-test.** Ending Play while still in the Moon Buggy left the game thinking you were still driving, so the rifle and the lift ignored you. The game now clears that every time Play starts. The script that builds the invisible boundary walls was also closing the gap to the causeway each time. It now leaves both gaps open (the causeway and the lift), and a test walk went from the airlock all the way onto the Eagle's landing pad.
+
+Honest limits:
+
+- The ice on the crater floor still reads as plain white, and the mist down there is barely visible. Both need another pass.
+- The haze in hydroponics is thinner than Scott's reference.
+- The rifle test after the fix fired through a test switch, not a real mouse click. Scott's own play-test is still to come.
+- The platform floor by the lift still looks too bright in daylight.
 
 ### Direction and in progress
 
@@ -425,7 +441,7 @@ The hydroponics bay rebuilt with Tripo-made trays in straight rows, with walkway
 - **CPC-Power fan map (layout reference only).** The greybox plan was traced by hand from the “Rebel Star Raiders” map published on CPC-Power, credited there to cotrina@lia01.unizar.es. https://www.cpc-power.com/index.php?num=1773&onglet=plan&page=detail — used as a layout reference, not as original 1986 assets.
 - **raylib.** Used under its zlib licence for the C++ beta and the first Tycho test.
 - **Unreal Engine 5.8.** Used for the later test scenes and the greybox, under Epic’s standard engine terms.
-- **Grok Build and Grok Bot.** The C++ beta was written with a Grok Build cloud agent. The Unreal scenes, including the greybox, the Rover Bay lighting, the Stage One Makeover, the duel test and the destructible ISAAC cores, were built by Grok Bot driving the editor through Python. From 11 to 13 December 2026, a Cursor agent (Grok Build) did the surface, vehicle, crawler droid and base-kit work in the same way, with Grok Bot coordinating.
+- **Grok Build and Grok Bot.** The C++ beta was written with a Grok Build cloud agent. The Unreal scenes, including the greybox, the Rover Bay lighting, the Stage One Makeover, the duel test and the destructible ISAAC cores, were built by Grok Bot driving the editor through Python. From 11 to 13 December 2026, a Cursor agent (Grok Build) did the surface, vehicle, crawler droid and base-kit work in the same way, with Grok Bot coordinating. Later on 13 December, Grok Bot built the crater lift, the lamp-lit crater floor and the hydroponics grow lights, and fixed the rifle, lift and Eagle-route bugs.
 - **Tripo.** The Defender's 3D model (10 December 2026) was generated with [Tripo](https://www.tripo3d.ai/) from a concept image, then cleaned up by a Cursor cloud agent and imported into Unreal by Grok Bot. The gunless Defender (11 December 2026) and the base kit pieces (airlock kit, ISAAC rack, crawler wreck, hydroponics trays) were also made in Tripo. Scott made the white planetary rover and the armoured truck himself in Tripo Studio.
 - **Unreal first-person template.** The duel test builds on Unreal Engine's first-person template character. The rifle, bolts, Defender and its AI, and the ISAAC core destruction are new.
 
@@ -438,7 +454,7 @@ The original text of this README is licensed under [CC BY 4.0](https://creativec
 - The bigger fight: several Defenders and enemy droids against you and a companion crawler, built and play-tested by hand.
 - Animations for the Defender and the crawler (walk, aim, fire, cut), so their shots come from the right place.
 - Make the truck's wheels visibly spin and steer, and finish the Eagle on its landing pad (its textures are still in progress).
-- Go down into the crater: a lift and shaft to a dark crater floor, and outposts beyond the base. These are being worked on and are not finished.
+- Finish the crater floor (frost and sparkle on the ice, proper mist), then build outposts beyond the base. The lift down and the lamp-lit floor are in; the rest is not finished.
 - Destroy the cores by hand in a full play session, then move the fight, vehicle and core logic from editor-side scripts into proper game code.
 - Give the fight some weight: sound, camera shake on destruction, and a proper particle fireball. Upgrade the fake haze and steam to real particle effects.
 - Work toward the planned shooter: an AI squad on the raiders' side and a tactical pause, following the battle design now in progress.
@@ -451,6 +467,6 @@ If you want to follow along, the build account on X is [@SkyAndSilicon](https://
 
 Built by a one-person studio in Dundee: [Netwrx Solutions](https://github.com/cyberbob4269).
 
-Showcase last updated 13 December 2026 (Europe/London).
+Showcase last updated 14 December 2026 (Europe/London).
 
 <!-- Optional: if you want your personal name on this page, add a line under the studio credit. Leave it off until you have decided. -->
