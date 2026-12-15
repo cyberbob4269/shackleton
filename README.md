@@ -430,6 +430,36 @@ The hydroponics bay rebuilt with Tripo-made trays in straight rows, with walkway
 
 ![Rows of hydroponics trays with green plants, copper pipes and overhead grow lights in a dark base room](media/41-hydroponics-rows.jpg)
 
+### 42. The lift, and its PRESS E sign (13 Dec 2026)
+
+At the top of the crater lift, the on-screen prompt to ride it down, with Earth behind the lift frame.
+
+![First-person view inside a metal lift frame at the crater rim, white text reading PRESS E TO RIDE THE LIFT, Earth visible beyond](media/42-lift-press-e.jpg)
+
+### 43. The lift on the crater wall (13 Dec 2026)
+
+A test camera beside the lift track partway down: the cabin and its frame on the dark crater slope, with the sunlit rim above. In testing the ride goes about 4.6 km down in roughly 90 seconds.
+
+![A metal lift cabin and truss track running down a dark crater slope, with the bright sunlit crater rim at the top of the frame](media/43-lift-on-the-crater-wall.jpg)
+
+### 44. The lamp-lit crater floor (13 Dec 2026)
+
+At the bottom the floor gets no sunlight, so the only light comes from the safety lamps and your torch. The ice and mist are still unfinished.
+
+![First-person view on a dark crater floor, a pool of torchlight on the ground, safety lamp posts lighting small patches in the distance, rifle at the right](media/44-lamp-lit-crater-floor.jpg)
+
+### 45. Hydroponics under purple grow lights (13 Dec 2026)
+
+The hydroponics bay with its rack bars switched to violet UV and the ceiling lights off.
+
+![Rows of hydroponics trays with plants under glowing violet grow-light bars in a dark room](media/45-hydroponics-purple-uv.jpg)
+
+### 46. The Eagle on its pad (13 Dec 2026)
+
+After the boundary-wall fix closed the gap on the causeway, a test walk reached the Eagle transporter on its pad.
+
+![First-person view beside a large white space transporter with red-striped modules standing on a landing pad, Earth in the sky at upper left](media/46-eagle-on-the-pad.jpg)
+
 ## Credits and licences
 
 - **NASA / LRO / LOLA.** Wide Tycho terrain from the Lunar Reconnaissance Orbiter Lunar Orbiter Laser Altimeter global elevation model (`Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014`), USGS Astrogeology and the NASA GSFC LOLA team. Public domain, United States government work.
@@ -467,6 +497,6 @@ If you want to follow along, the build account on X is [@SkyAndSilicon](https://
 
 Built by a one-person studio in Dundee: [Netwrx Solutions](https://github.com/cyberbob4269).
 
-Showcase last updated 14 December 2026 (Europe/London).
+Showcase last updated 15 December 2026 (Europe/London).
 
 <!-- Optional: if you want your personal name on this page, add a line under the studio credit. Leave it off until you have decided. -->
