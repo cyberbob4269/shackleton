@@ -6,7 +6,7 @@
 
 An independent fan tactics game, named for the lunar south pole crater, inspired by [Julian Gollop](https://en.wikipedia.org/wiki/Julian_Gollop)’s *Rebelstar* (Firebird, 1986). Built in the open with [Grok Build](https://grok.com/) and Grok Bot.
 
-This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge, and (since 7 December 2026) a first-person duel test in that base: a laser rifle against one AI Defender, and (since 8 December 2026) two ISAAC computer cores you can blow up. Since 10 December 2026 the Defender you fight is a proper 3D character model instead of a stand-in. Since 11–13 December 2026 you start out on the lunar surface facing the base, with Earth low on the horizon, a crawler droid on the Defenders' side, and three vehicles you can drive. Since the later part of 13 December a lift takes you about 4.6 km down the crater wall to a dark, lamp-lit floor. It is not a store page, and it is not a finished game.
+This repository is a public showcase of work that is already running: a playable C++ (raylib) turn-based beta, Unreal Engine 5.8 test scenes of real lunar ground, a first-person greybox of Moonbase Delta on Shackleton’s Connecting Ridge, and (since 7 December 2026) a first-person duel test in that base: a laser rifle against one AI Defender, and (since 8 December 2026) two ISAAC computer cores you can blow up. Since 10 December 2026 the Defender you fight is a proper 3D character model instead of a stand-in. Since 11–13 December 2026 you start out on the lunar surface facing the base, with Earth low on the horizon, a crawler droid on the Defenders' side, and three vehicles you can drive. Since the later part of 13 December a lift takes you about 4.6 km down the crater wall to a dark, lamp-lit floor. On 16 December the outside of the base got rocks on the approach, a fitted outer skin and work lights over the entrances. It is not a store page, and it is not a finished game.
 
 ## Fan-project disclaimer
 
@@ -166,6 +166,22 @@ Honest limits:
 - The haze in hydroponics is thinner than Scott's reference.
 - The rifle test after the fix fired through a test switch, not a real mouse click. Scott's own play-test is still to come.
 - The platform floor by the lift still looks too bright in daylight.
+
+### 16 December 2026: a cleaner approach, a fitted outer skin, work lights, and a splash page
+
+On 16 December Cursor agents (Grok Build) worked in the Unreal Engine 5.8 editor on the outside of the base, with Grok Bot coordinating and Scott setting the brief. Each change was saved to the map after a fresh backup, and checked in screenshots from the editor.
+
+- **The Apollo set pieces are gone.** The NASA lunar module, the astronaut, the circular landing pad and the ring around it were removed from the map, and a check afterwards found none of them left. The walkway by the airlock, the ring of guard posts and the separate Eagle pad stay.
+- **Rocks on the approach.** Fifty-two Poly Haven moon rocks now sit on the ground in front of the base, kept clear of the walk to the airlock. The ground was dimmed to a darker regolith, and the crater rim was left as it was.
+- **A fitted outer skin.** A new outer shell, about 73 m by 118 m, follows the base's stepped outline, so the outside reads as one built structure rather than separate blocks. The main airlock, its sign and the open rover bay stay visible through it, and the old block frames were taken off the map.
+- **Work lights.** Spotlights now hang over five of the airlocks and the garage, each with a small warm status light below, so the entrances stand out against the dark ground.
+- **A splash page.** The game now has a simple public page, [Rebelstar Moonbase Alpha](https://rebelstar-moonbase-alpha.vercel.app), with a 30-second film over Shackleton that only plays when you press it. There is no download on it yet.
+
+Honest limits:
+
+- These passes were checked in editor screenshots, not in a full play session.
+- The ground in front of the base still looks lighter than real regolith, and the style of the airlocks is still being chosen.
+- A squad fight (you and a robot companion against five Defenders and two robots) is being built, but it is not playable yet: in testing the attacking side still stalls in round 2.
 
 ### Direction and in progress
 
@@ -460,6 +476,30 @@ After the boundary-wall fix closed the gap on the causeway, a test walk reached 
 
 ![First-person view beside a large white space transporter with red-striped modules standing on a landing pad, Earth in the sky at upper left](media/46-eagle-on-the-pad.jpg)
 
+### 47. The approach after the outside pass (16 Dec 2026)
+
+The ground in front of the base with the Poly Haven rocks, and the new work lights over the airlocks and the rover bay.
+
+![Night-time view across grey lunar ground scattered with rocks towards a long low base, with lit yellow-and-black striped airlock frames and a red-lit opening](media/47-approach-with-work-lights.jpg)
+
+### 48. The main airlock under its work light (16 Dec 2026)
+
+The main airlock in the new outer skin, with its striped frame and MAIN AIRLOCK sign lit from above.
+
+![A white panelled wall with a yellow-and-black striped airlock frame lit by a spotlight, a sign reading MAIN AIRLOCK above the open door, and a paved path leading up to it](media/48-main-airlock-work-light.jpg)
+
+### 49. The rover bay from above (16 Dec 2026)
+
+The garage door glowing red under its twin work lights, with the rover parked outside.
+
+![High view of a dark base courtyard, a garage opening glowing red between two spotlights, a rover with solar panels in the foreground](media/49-rover-bay-from-above.jpg)
+
+### 50. The base under Earth (16 Dec 2026)
+
+The whole base low on the ridge, with Earth large in the black sky.
+
+![A large Earth with clouds and green and brown continents filling the upper left of a black sky, above a flat grey lunar horizon with a long low base at lower right](media/50-base-under-earth.jpg)
+
 ## Credits and licences
 
 - **NASA / LRO / LOLA.** Wide Tycho terrain from the Lunar Reconnaissance Orbiter Lunar Orbiter Laser Altimeter global elevation model (`Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014`), USGS Astrogeology and the NASA GSFC LOLA team. Public domain, United States government work.
@@ -471,7 +511,7 @@ After the boundary-wall fix closed the gap on the causeway, a test walk reached 
 - **CPC-Power fan map (layout reference only).** The greybox plan was traced by hand from the “Rebel Star Raiders” map published on CPC-Power, credited there to cotrina@lia01.unizar.es. https://www.cpc-power.com/index.php?num=1773&onglet=plan&page=detail — used as a layout reference, not as original 1986 assets.
 - **raylib.** Used under its zlib licence for the C++ beta and the first Tycho test.
 - **Unreal Engine 5.8.** Used for the later test scenes and the greybox, under Epic’s standard engine terms.
-- **Grok Build and Grok Bot.** The C++ beta was written with a Grok Build cloud agent. The Unreal scenes, including the greybox, the Rover Bay lighting, the Stage One Makeover, the duel test and the destructible ISAAC cores, were built by Grok Bot driving the editor through Python. From 11 to 13 December 2026, a Cursor agent (Grok Build) did the surface, vehicle, crawler droid and base-kit work in the same way, with Grok Bot coordinating. Later on 13 December, Grok Bot built the crater lift, the lamp-lit crater floor and the hydroponics grow lights, and fixed the rifle, lift and Eagle-route bugs.
+- **Grok Build and Grok Bot.** The C++ beta was written with a Grok Build cloud agent. The Unreal scenes, including the greybox, the Rover Bay lighting, the Stage One Makeover, the duel test and the destructible ISAAC cores, were built by Grok Bot driving the editor through Python. From 11 to 13 December 2026, a Cursor agent (Grok Build) did the surface, vehicle, crawler droid and base-kit work in the same way, with Grok Bot coordinating. Later on 13 December, Grok Bot built the crater lift, the lamp-lit crater floor and the hydroponics grow lights, and fixed the rifle, lift and Eagle-route bugs. On 16 December 2026, Cursor agents (Grok Build) removed the Apollo set pieces from the map and added the approach rocks, the fitted outer skin and the work lights, with Grok Bot coordinating, and a Grok Build cloud agent built the splash page.
 - **Tripo.** The Defender's 3D model (10 December 2026) was generated with [Tripo](https://www.tripo3d.ai/) from a concept image, then cleaned up by a Cursor cloud agent and imported into Unreal by Grok Bot. The gunless Defender (11 December 2026) and the base kit pieces (airlock kit, ISAAC rack, crawler wreck, hydroponics trays) were also made in Tripo. Scott made the white planetary rover and the armoured truck himself in Tripo Studio.
 - **Unreal first-person template.** The duel test builds on Unreal Engine's first-person template character. The rifle, bolts, Defender and its AI, and the ISAAC core destruction are new.
 
@@ -481,9 +521,10 @@ The original text of this README is licensed under [CC BY 4.0](https://creativec
 
 ## What’s next
 
-- The bigger fight: several Defenders and enemy droids against you and a companion crawler, built and play-tested by hand.
+- The bigger fight: you and a robot companion against five Defenders and two robots. It is being built and tested now, and is not playable yet.
 - Animations for the Defender and the crawler (walk, aim, fire, cut), so their shots come from the right place.
 - Make the truck's wheels visibly spin and steer, and finish the Eagle on its landing pad (its textures are still in progress).
+- Pick the airlock style, and keep making the ground and the outside of the base look like a working lunar base.
 - Finish the crater floor (frost and sparkle on the ice, proper mist), then build outposts beyond the base. The lift down and the lamp-lit floor are in; the rest is not finished.
 - Destroy the cores by hand in a full play session, then move the fight, vehicle and core logic from editor-side scripts into proper game code.
 - Give the fight some weight: sound, camera shake on destruction, and a proper particle fireball. Upgrade the fake haze and steam to real particle effects.
@@ -497,6 +538,6 @@ If you want to follow along, the build account on X is [@SkyAndSilicon](https://
 
 Built by a one-person studio in Dundee: [Netwrx Solutions](https://github.com/cyberbob4269).
 
-Showcase last updated 15 December 2026 (Europe/London).
+Showcase last updated 17 December 2026 (Europe/London).
 
 <!-- Optional: if you want your personal name on this page, add a line under the studio credit. Leave it off until you have decided. -->
